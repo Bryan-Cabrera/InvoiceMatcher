@@ -8,6 +8,7 @@ public class VehicleFinder
 {
     public VehicleSearchResult Find(Invoice invoice, List<Vehicle> vehicles)
     {
+        var reference = invoice.VehicleReference?.ToUpper() ?? "";
         return new ("No match", []);
     }
 }
