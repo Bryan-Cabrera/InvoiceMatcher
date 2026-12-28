@@ -14,6 +14,14 @@ public class VehicleFinder
         {
             return new("Exact VIN or stock number", exactMatches);
         }
+
+        var last8Matches = vehicles.Where(v => v.Vin.EndsWith(reference)).ToList();
+        if (reference.Length == 8 && last8Matches.Count > 0)
+        {
+            return new("Last 8 of VIN", last8Matches);
+        }
+
+
         return new ("No match", []);
     }
 }
